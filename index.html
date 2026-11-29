@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -18,7 +18,21 @@
 <body>
 
 <header class="bar" id="bar">
-  <a class="bar__mark" href="#top"><i aria-hidden="true"></i><span class="bar__name">Цветы для счастья</span></a>
+  <a class="bar__mark" href="#top" aria-label="Цветы для счастья - на главную">
+    <svg class="brand__mark" viewBox="0 0 32 44" aria-hidden="true">
+      <g fill="currentColor">
+        <ellipse cx="16" cy="8.6" rx="3.1" ry="6"/>
+        <ellipse cx="16" cy="8.6" rx="3.1" ry="6" transform="rotate(72 16 15)"/>
+        <ellipse cx="16" cy="8.6" rx="3.1" ry="6" transform="rotate(144 16 15)"/>
+        <ellipse cx="16" cy="8.6" rx="3.1" ry="6" transform="rotate(216 16 15)"/>
+        <ellipse cx="16" cy="8.6" rx="3.1" ry="6" transform="rotate(288 16 15)"/>
+      </g>
+      <circle cx="16" cy="15" r="2.7" fill="#fbeddf"/>
+      <path d="M16 22.5v15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+      <path d="M16 30.5c-4.1-.4-6.5-2.7-7.1-5.8 3.7-.2 6.3 1.9 7.1 5.8z" fill="currentColor"/>
+    </svg>
+    <span class="bar__name">Цветы для счастья</span>
+  </a>
   <nav class="bar__nav" aria-label="Разделы">
     <a href="#kak">Как собираем</a>
     <a href="#ceny">Стоимость</a>
@@ -133,20 +147,27 @@
     </div>
   </section>
 
-  <!-- 5 · тёмная врезка с часами -->
+  <!-- 5 · тёмная врезка с часами и этапами работы -->
   <section class="dark" id="chas">
-    <div class="wrap">
-      <span class="label">04 · Час монтажа</span>
-      <h2 style="margin:.75rem 0 1rem;max-width:24ch">Час монтажа в заказе, а не «в течение дня»</h2>
-      <p class="body" style="max-width:54ch">Время идёт от восьми утра, когда утверждаем состав, до двенадцати, когда бригада стоит на площадке. Цифры перекидываются, пока вы прокручиваете этот блок.</p>
-      <div class="clock" data-clock>
-        <div class="clock__display" role="img" aria-label="Час монтажа: от 08:00 до 12:00">
-          <span class="clock__pair"><span class="clock__dg">0</span><span class="clock__dg">8</span></span>
-          <span class="clock__sep">:</span>
-          <span class="clock__pair"><span class="clock__dg">0</span><span class="clock__dg">0</span></span>
+    <div class="wrap clockgrid">
+      <div class="clockcopy">
+        <span class="label">04 · Час монтажа</span>
+        <h2 style="margin:.75rem 0 1rem;max-width:22ch">Час монтажа в заказе, а не «в течение дня»</h2>
+        <p class="body" style="max-width:50ch">Время идёт от восьми утра, когда утверждаем состав, до двенадцати, когда бригада стоит на площадке. Цифры перекидываются, а кадры этапов меняются вместе с ними.</p>
+        <div class="clock" data-clock>
+          <div class="clock__display" role="img" aria-label="Час монтажа: от 08:00 до 12:00">
+            <span class="clock__pair"><span class="clock__dg">0</span><span class="clock__dg">8</span></span>
+            <span class="clock__sep">:</span>
+            <span class="clock__pair"><span class="clock__dg">0</span><span class="clock__dg">0</span></span>
+          </div>
+          <div class="clock__rule"><i data-progress></i></div>
+          <div class="clock__labels"><span><b>08:00</b> · эскиз и состав</span><span><b>12:00</b> · монтаж на площадке</span></div>
         </div>
-        <div class="clock__rule"><i data-progress></i></div>
-        <div class="clock__labels"><span><b>08:00</b> · эскиз и состав</span><span><b>12:00</b> · монтаж на площадке</span></div>
+      </div>
+      <div class="stages" data-stages aria-hidden="true">
+        <figure class="stage is-on"><img src="assets/gen/zona.webp" alt="" width="1400" height="1867" loading="lazy" decoding="async"><figcaption><b>08:00</b> эскиз и состав</figcaption></figure>
+        <figure class="stage"><img src="assets/gen/ceremoniya.webp" alt="" width="1400" height="1867" loading="lazy" decoding="async"><figcaption><b>10:00</b> сборка на площадке</figcaption></figure>
+        <figure class="stage"><img src="assets/gen/stol.webp" alt="" width="1400" height="1867" loading="lazy" decoding="async"><figcaption><b>12:00</b> готово к гостям</figcaption></figure>
       </div>
     </div>
   </section>
@@ -249,7 +270,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot__row">
-      <span>ЦВЕТЫ ДЛЯ СЧАСТЬЯ · Нижний Ноябрьск</span>
+      <span class="foot__brand">Цветы для счастья · Нижний Ноябрьск</span>
       <span>{{юрлицо}} · ИНН {{ИНН}}</span>
       <span><a href="privacy.html">Политика обработки данных</a> · <a href="consent.html">Согласие</a> · <a href="mailto:{{почта-оператора}}">{{почта-оператора}}</a></span>
     </div>

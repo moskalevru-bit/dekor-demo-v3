@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
    «Тёплая бумага» - стиль сайта. Один файл на все страницы.
    Палитра и правила - в DESIGN.md. Шрифты - assets/fonts/fonts.css.
    Никаких внешних ресурсов: всё лежит рядом с сайтом (152-ФЗ).
@@ -62,10 +62,11 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .5vw, 1.6rem); line-height: 1.12; }
   transition: background-color .3s var(--ease), box-shadow .3s var(--ease), backdrop-filter .3s;
 }
 .bar.is-scrolled { background: rgb(251 237 223 / .95); box-shadow: 0 1px 0 var(--rule); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.bar__mark { font-family: var(--display); font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; white-space: nowrap; }
+.bar__mark { font-family: "Piazzolla", var(--display); font-style: italic; font-weight: 400; font-size: clamp(1.15rem, 1rem + .4vw, 1.45rem); letter-spacing: .005em; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; white-space: nowrap; color: var(--ink); text-shadow: 0 1px 0 rgb(255 249 242 / .7), 0 2px 7px rgb(36 26 20 / .18); }
 .bar__name { display: inline; }
 @media (max-width: 560px) { .bar__name { display: none; } }
-.bar__mark i { width: .62em; height: .92em; background: var(--accent); border-radius: 100% 0 100% 0; transform: rotate(-24deg); display: inline-block; }
+.brand__mark { width: 1.35em; height: 1.85em; color: var(--accent); flex: 0 0 auto; filter: drop-shadow(0 1px 1px rgb(36 26 20 / .18)); }
+.bar__mark:hover .brand__mark { color: var(--accent-hover); }
 .bar__nav { display: none; gap: 1.5rem; font-size: .95rem; }
 .bar__nav a { text-decoration: none; color: var(--ink-soft); }
 .bar__nav a:hover { color: var(--ink); }
@@ -90,17 +91,22 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .5vw, 1.6rem); line-height: 1.12; }
 .btns { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; }
 
 /* ---------------------------------------------------------------- герой --- */
-.hero { padding-top: calc(var(--bar) + clamp(1.5rem, 5vw, 4rem)); padding-bottom: clamp(2.5rem, 6vw, 5rem); overflow: hidden; }
+.hero { padding-top: calc(var(--bar) + clamp(1rem, 3vw, 2rem)); padding-bottom: clamp(2rem, 5vw, 3.5rem); overflow: hidden; }
 .hero::before {
   content: ""; position: absolute; inset: -10% -10% auto -10%; height: 115%; pointer-events: none;
   background: radial-gradient(55% 45% at 20% 6%, rgb(255 249 242 / .85), transparent 70%),
               radial-gradient(40% 40% at 85% 10%, rgb(168 67 31 / .12), transparent 70%);
 }
-.hero .wrap { position: relative; display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: end; }
-.hero__copy { display: flex; flex-direction: column; gap: 1.25rem; }
-.hero__copy h1 { max-width: 15ch; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: stretch; }
+.hero__copy { display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+.hero__copy h1 { font-size: clamp(2.7rem, 1.1rem + 4.9vw, 5.2rem); line-height: .94; max-width: 15ch; }
+.hero .label { font-size: .85rem; letter-spacing: .17em; }
+.hero .lede { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); max-width: 38ch; }
+.hero .btn { min-height: 54px; padding: 0 1.35rem; font-size: 1rem; }
+.hero .btn--quiet { font-size: .95rem; padding: 0 1.1rem; }
+.hero .btns { gap: .75rem; }
 .hero__photo { position: relative; margin: 0; }
-.hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
+.hero__photo img { width: 100%; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--bar) - 6rem); object-fit: cover; object-position: 50% 60%; }
 .hero__photo figcaption { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--ink-soft); }
 @media (min-width: 861px) {
   .hero .wrap { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
@@ -159,16 +165,33 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .5vw, 1.6rem); line-height: 1.12; }
 .dark h2 { color: var(--dark-ink); }
 .dark .body { color: rgb(245 235 221 / .8); }
 .clock { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
-.clock__display { display: flex; align-items: center; gap: .12em; font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 1.6rem + 8vw, 7rem); line-height: 1; letter-spacing: .01em; font-variant-numeric: tabular-nums; color: var(--dark-ink); }
+.clock__display { perspective: 700px; font-feature-settings: "lnum" 1, "tnum" 1; font-variant-numeric: lining-nums tabular-nums; display: flex; align-items: center; gap: .12em; font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 1.6rem + 8vw, 7rem); line-height: 1; letter-spacing: .01em; font-variant-numeric: tabular-nums; color: var(--dark-ink); }
 .clock__pair { display: flex; gap: .06em; }
-.clock__dg { display: inline-flex; align-items: center; justify-content: center; width: .82em; padding: .02em 0 .08em; background: rgb(245 235 221 / .07); box-shadow: inset 0 0 0 1px rgb(245 235 221 / .16); border-radius: 5px; backface-visibility: hidden; }
+.clock__dg { transform-origin: 50% 50%; will-change: transform; display: inline-flex; align-items: center; justify-content: center; width: .82em; padding: .02em 0 .08em; background: rgb(245 235 221 / .07); box-shadow: inset 0 0 0 1px rgb(245 235 221 / .16); border-radius: 5px; backface-visibility: hidden; }
 .clock__dg.is-turn { animation: flip .36s var(--ease); }
-@keyframes flip { 0% { transform: rotateX(0); } 45% { transform: rotateX(-84deg); opacity: .45; } 55% { transform: rotateX(-84deg); opacity: .45; } 100% { transform: rotateX(0); opacity: 1; } }
+@keyframes flip { 0% { transform: rotateX(0); } 45% { transform: rotateX(-80deg); opacity: .5; } 55% { transform: rotateX(-80deg); opacity: .5; } 100% { transform: rotateX(0); opacity: 1; } }
 .clock__sep { opacity: .35; }
 .clock__rule { position: relative; height: 1px; background: rgb(245 235 221 / .16); margin: clamp(1.25rem, 3vw, 2rem) 0 1rem; overflow: hidden; }
 .clock__rule i { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .18s linear; }
 .clock__labels { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; color: #c4a68e; }
 .clock__labels b { color: var(--dark-ink); font-weight: 500; }
+
+/* --- часы и кадры этапов: кадр меняется вместе со временем --- */
+.clockgrid { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+@media (min-width: 861px) { .clockgrid { grid-template-columns: 1.15fr .85fr; } }
+.clockcopy { min-width: 0; }
+.stages { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0d0b09; box-shadow: 0 18px 40px rgb(0 0 0 / .35); }
+@media (max-width: 860px) { .stages { aspect-ratio: 3 / 2; order: -1; } }
+.stage { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s var(--ease); }
+.stage:first-child { opacity: 1; }
+.stages--js .stage { opacity: 0; }
+.stages--js .stage.is-on { opacity: 1; }
+.stage img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.96) brightness(.94); }
+.stage figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 1rem; color: #fff; font-size: .9rem;
+  background: linear-gradient(to top, rgb(23 17 13 / .88), rgb(23 17 13 / .2) 60%, transparent);
+}
+.stage figcaption b { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: .05rem .45rem; margin-right: .4rem; font-weight: 600; letter-spacing: .04em; }
 
 /* ---------------------------------------------------------------- таблица --- */
 .price { width: 100%; border-collapse: collapse; }
@@ -232,6 +255,7 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .5vw, 1.6rem); line-height: 1.12; }
 
 /* --------------------------------------------------------------- подвал --- */
 .foot { padding: clamp(2rem, 5vw, 3rem) 0 calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); font-size: .85rem; color: var(--ink-soft); }
+.foot__brand { font-family: "Piazzolla", var(--display); font-style: italic; font-size: 1.05rem; color: var(--ink); text-shadow: 0 1px 0 rgb(255 249 242 / .6); }
 .foot__row { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; }
 .foot a { color: var(--ink-soft); }
 .foot a:hover { color: var(--ink); }

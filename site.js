@@ -59,6 +59,9 @@
   var block = $("[data-clock]");
   if (block) {
     var digits = $$(".clock__dg", block), progress = $("[data-progress]", block), prev = "0800", busy = false;
+    var stageWrap = $("[data-stages]"), stages = stageWrap ? $$(".stage", stageWrap) : [];
+    var showStage = function (k) { stages.forEach(function (s, i) { s.classList.toggle("is-on", i === k); }); };
+    if (stageWrap) stageWrap.classList.add("stages--js");
     var setDigit = function (el, ch) {
       if (el._target === ch) return;
       el._target = ch;
@@ -67,7 +70,7 @@
       void el.offsetWidth;
       if (RM) { el.textContent = ch; return; }
       el.classList.add("is-turn");
-      el._t = setTimeout(function () { if (el._target === ch) el.textContent = ch; }, 170);
+      el._t = setTimeout(function () { if (el._target === ch) el.textContent = ch; }, 150);
     };
     var show = function (mins) {
       var s = String(Math.floor(mins / 60)).padStart(2, "0") + String(mins % 60).padStart(2, "0");
@@ -80,9 +83,10 @@
       var r = block.getBoundingClientRect(), vh = window.innerHeight;
       var p = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (r.height + vh * 0.35)));
       if (progress) progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
-      show(480 + Math.round((p * 240) / 5) * 5);
+      if (stages.length) showStage(p < 0.34 ? 0 : p < 0.7 ? 1 : 2);
+      show(480 + Math.round((p * 240) / 15) * 15);
     };
-    if (RM) { show(720); if (progress) progress.style.transform = "scaleX(1)"; }
+    if (RM) { show(720); if (progress) progress.style.transform = "scaleX(1)"; if (stages.length) showStage(2); }
     else {
       var ask = function () { if (!busy) { busy = true; requestAnimationFrame(frame); } };
       window.addEventListener("scroll", ask, { passive: true });
