@@ -68,10 +68,10 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .5vw, 1.6rem); line-height: 1.12; }
 .brand__mark { width: 1.35em; height: 1.85em; color: var(--accent); flex: 0 0 auto; filter: drop-shadow(0 1px 1px rgb(36 26 20 / .18)); }
 .bar__mark:hover .brand__mark { color: var(--accent-hover); }
 .bar__nav { display: none; gap: 1.5rem; font-size: .95rem; }
-.bar__nav a { text-decoration: none; color: var(--ink-soft); }
+.bar__nav a { text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
 .bar__nav a:hover { color: var(--ink); }
 .bar__right { display: flex; align-items: center; gap: .5rem; }
-.bar__tel { display: none; text-decoration: none; font-weight: 500; font-size: .95rem; padding: 0 .5rem; min-height: 44px; align-items: center; }
+.bar__tel { display: none; text-decoration: none; font-weight: 500; font-size: .95rem; padding: 0 .5rem; min-height: 44px; align-items: center; white-space: nowrap; }
 @media (min-width: 1000px) {
   .bar__nav { display: flex; }
   .bar__tel { display: inline-flex; }
